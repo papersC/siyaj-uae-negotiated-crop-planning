@@ -1,0 +1,324 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url,xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\begin{document}
+\title{Siyaj: Negotiated Multi-Season Crop Mosaics for Water-Scarce Desert Farms in the UAE Using Conditional Diffusion and Smart Contracts}
+
+\author{Khaled~Adnan~Almiani%
+\thanks{K.~A.~Almiani is with the Department of Computer Information Science, Higher Colleges of Technology, Fujairah, United Arab Emirates (e-mail: kalmiani@hct.ac.ae).}%
+\thanks{Manuscript prepared for submission to \textit{Computers and Electronics in Agriculture}.}}
+\markboth{Prepared for Submission to Computers and Electronics in Agriculture}%
+{Almiani: Siyaj: Negotiated Multi-Season Crop Mosaics for UAE Desert Farms}
+\maketitle
+
+\begin{abstract}
+Public agricultural agencies in the United Arab Emirates must sustain local food production while reducing pressure on scarce groundwater. Neighbouring farms also share pest risks: a crop that is profitable for one farmer can extend a host corridor to adjacent fields. This paper proposes Siyaj, a voluntary coordination framework in which a conditional diffusion model generates multi-season planting plans for a landscape and a smart contract conducts negotiations among farmers with private preferences. The contract checks seasonal water and food constraints, calculates compensation from farmers' losses and the pest protection they provide to neighbours, and collects contributions from beneficiaries. Accepted schedules become commitments that the generator preserves in subsequent rounds, while rejecting farmers submit a single seasonal counterproposal. We evaluate the framework on synthetic landscapes driven by public NASA POWER climate data for six UAE agricultural areas. Across 30 held-out landscapes, Siyaj reached agreement in 86.7\% of cases, compared with 83.3\% for multi-start local search and 76.7\% for a conditional variational autoencoder. Relative to independent planting, it reduced irrigation by 10.0\% on average and reduced the infection rate in a separate stochastic pest simulation from 22.8\% to 12.3\%. The difference from the strongest optimizer was not statistically significant, and performance varied across training seeds. Ten negotiations replayed on a local Ethereum virtual machine reproduced the simulated transfers exactly. The results indicate that contract-enforced commitments and adaptive compensation are important for voluntary coordination, while partial agreements remain difficult when dissenting farmers retain water-intensive crops.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agricultural planning, conditional diffusion, crop mosaics, food security, irrigation, pest management, smart contracts, United Arab Emirates.
+\end{IEEEkeywords}
+
+\section{Introduction}
+The United Arab Emirates has made domestic food production a national priority. The National Food Security Strategy 2051 seeks to enable sustainable food production through modern technologies and to increase local production \cite{uaefood}. At the same time, the UAE Water Security Strategy 2036 targets a 21\% reduction in total water demand \cite{uaewatersec}. These objectives meet directly on irrigated farms. Groundwater supplied approximately 71\% of Abu Dhabi's total water needs, according to the Environment Agency--Abu Dhabi as reported in 2025, and about 97\% of the emirate's groundwater reserves were described as highly or moderately saline \cite{groundwater}. Abu Dhabi has responded with measures including the delivery of recycled water to farms \cite{adafsa} and, earlier, compensation for farmers who replaced water-intensive Rhodes grass \cite{rhodes}.
+
+Changing the crop mix of a farming district is a collective problem. Farmers differ in soil salinity, experience, and access to markets, and they do not necessarily reveal these preferences to an agency. Their decisions also affect neighbours. The spatial arrangement of host crops influences the spread of plant pests and diseases \cite{margosian,papaix}; in the UAE, for example, the tomato leafminer \emph{Tuta absoluta} is a relevant vegetable pest \cite{tuta}. A public agency may therefore prefer a mosaic in which some farmers grow less profitable crops that interrupt pest transmission and use less water. Such a plan is unlikely to be adopted voluntarily unless those farmers are compensated.
+
+This paper studies how a public agency could generate and negotiate such plans. We call the framework \emph{Siyaj}, Arabic for hedge or barrier. Its central idea is to treat the negotiation itself as a sequence of conditional generation problems. A farmer who accepts a proposed schedule commits to that schedule for the remaining negotiation, and the smart contract prevents the agency from changing it. The diffusion model then generates new schedules for the dissenting farmers, conditioned on their counterproposals. The contract, rather than the agency, computes payments, enforces commitments, decides whether a partial agreement is admissible, and releases seasonal payments.
+
+The contributions are as follows:
+\begin{itemize}
+\item We formulate a public landscape-planning problem that combines seasonal irrigation quotas, minimum food production, crop rotation, and spatial pest exposure over four seasons.
+\item We develop a conditional diffusion planner that generates alternative landscape plans and completes partially fixed plans during negotiation.
+\item We implement a smart-contract mechanism that computes neighbour-aware compensation, enforces accepted commitments, and handles unanimous, partial, and cancelled agreements.
+\item We compare the framework with five planning baselines and ten ablations, and verify agreement between the simulation and a local EVM.
+\end{itemize}
+The study is a simulation. It uses no data from, and implies no participation or endorsement by, any UAE government agency.
+
+\section{Related Work}
+\subsection{Landscape Crop Planning and Pest Suppression}
+Simulation and optimization have long been used to arrange crops across fields and seasons. Earlier work generated spatiotemporal crop arrangements with stochastic transition rules \cite{landuse}. More recent studies optimize multi-year land and water allocation \cite{multiyear}, learn crop rotations with reinforcement learning \cite{fenz}, and explore diversified farm-level crop sequences with rule-based models \cite{farmsteps}. Robust crop planning has also considered interactions among crops under uncertainty \cite{robust}. These approaches primarily address planning for a decision maker or a single farm; adoption by neighbouring farmers with different private preferences is usually outside the model.
+
+Epidemiological studies show that landscape connectivity and aggregation affect disease spread \cite{margosian,papaix}. Recent work optimizes crop clustering to limit pathogen invasion \cite{clustering} and coordinates resistant cultivars across space and time \cite{resistance}. The effectiveness of spatial arrangements also depends on the crop system and the dispersal process \cite{intercrop}. Our pest model is simpler than these epidemiological models, but it is coupled to irrigation constraints and voluntary adoption.
+
+\subsection{Incentives for Spatial Coordination}
+The agglomeration bonus rewards neighbouring landowners for coordinating conservation actions \cite{parkhurst}. Spatial coordination incentives have since been reviewed extensively \cite{nguyen}. Cooperative pest and invasion management raises a related externality problem: beneficiaries may underinvest because the benefits of control are shared \cite{epanchin2010,epanchin2015}. Field evidence on area-wide pest management indicates that voluntary coordination depends on the incentives and expectations of participants \cite{lence}. Agent-based studies continue to examine payments for coordinated pest control and pollination \cite{nch,pollination}. Private information limits what any bargaining mechanism can achieve \cite{myerson}; we do not claim incentive compatibility, and instead evaluate a bounded negotiation in which farmers disclose only votes and coarse counterproposals.
+
+\subsection{Generative Planning and Agricultural Smart Contracts}
+Denoising diffusion models \cite{ho} and their accelerated samplers \cite{ddim} generate samples by iterative denoising. Diffusion has been applied to combinatorial optimization \cite{difusco} and to image inpainting, where known regions are retained during sampling \cite{replenish}. In agriculture, generative artificial intelligence has mainly been investigated for decision support and other tasks distinct from multi-farm negotiation \cite{genaiagri}.
+
+Blockchain applications in agriculture have concentrated on supply chains and traceability \cite{blockchainreview}. Smart contracts have also been proposed for outcome-based agricultural finance \cite{blockchainpes}, cooperative organizations \cite{dao,blockchaincoop}, and incentives for agricultural water saving \cite{incentive2026}. The last of these is particularly close in its use of blockchain to structure water-saving incentives, but it analyzes interactions among stakeholders through a game model rather than generating spatial planting plans.
+
+The closest combination of prior ideas is therefore spatial incentive design for coordinated land management, together with optimization of crop mosaics and blockchain-based agricultural payments. Siyaj differs by linking contract-recorded consent to conditional regeneration of a multi-season landscape plan. We make no claim that each individual component is new.
+
+\section{Problem Formulation}
+\subsection{Landscape and Crop Returns}
+Consider $N=12$ farms arranged on a $3\times4$ grid, with edges between farms that share a side. A plan $x_{it}\in\{1,\ldots,5\}$ assigns one of five crops to farm $i$ in each of $T=4$ seasons: tomato, eggplant, cucumber, cowpea, and pearl millet. Tomato and eggplant share a high pest affinity, representing a common group of vegetable pests.
+
+The public return of farm $i$ is
+\begin{equation}
+R_i(x)=\sum_{t=1}^{T}\left[m_{it}(x_{it})-0.5E_{it}(x)\right]
+-\sum_{t=2}^{T}Q(x_{i,t-1},x_{it}),
+\label{eq:return}
+\end{equation}
+where $m_{it}$ is the crop margin adjusted for farm salinity and seasonal temperature, and $Q$ penalizes repeated crops or repeated solanaceous crops. Pest exposure is
+\begin{equation}
+E_{it}(x)=\sum_{j\in\mathcal N(i)}A(x_{it},x_{jt})+C_{it}(x),
+\label{eq:pest}
+\end{equation}
+where $A$ is an integer affinity between crops and $C_{it}$ represents initial infestation in the first season and carryover from the previous crop thereafter.
+
+Each season must satisfy a collective water quota and a minimum food-production index:
+\begin{equation}
+\sum_i W_{it}(x_{it})\le B_t,\qquad
+\sum_i F(x_{it})\ge F_{\min}.
+\label{eq:constraints}
+\end{equation}
+The agency's planning objective is
+\begin{equation}
+\begin{split}
+J(x)=\sum_i R_i(x)
+&-0.10\sum_{i,t}W_{it}(x_{it})
++1.5\sum_{i,t}F(x_{it})\\
+&-0.30\sum_{i,t}E_{it}(x)
+-0.30\max_i L_i(x),
+\end{split}
+\label{eq:objective}
+\end{equation}
+for feasible plans. Here $L_i(x)=\max(0,R_i(x^0)-R_i(x))$ is the public loss relative to a public reference plan $x^0$, in which every farm independently optimizes its own public returns. Infeasible plans receive penalties during search.
+
+Farmer $i$ evaluates a plan using a private utility $U_i(x)$, obtained by adding private crop preferences to the margins and scaling the farmer's pest cost. The farmer's outside option $x^{-}_i$ is the sequence that maximizes this private utility without considering neighbours. The agency observes neither the private preferences nor the outside option during voting.
+
+\subsection{Compensation}
+Let $\Delta_i=R_i(x)-R_i(x^0)$. The contract computes compensation
+\begin{equation}
+c_i=\lceil\max(-\Delta_i,0)\rceil
++\left\lfloor\frac{\max(S_i,0)}{8}\right\rfloor
++4+3D_i+b_i,
+\label{eq:comp}
+\end{equation}
+where $D_i$ counts seasons in which farm $i$ departs from its public reference crop, and $b_i$ is an escalation bonus. The spillover term
+\begin{equation}
+S_i=\sum_t\sum_{j\in\mathcal N(i)}
+\left[A(x^0_{it},x_{jt})-A(x_{it},x_{jt})\right]
+\end{equation}
+measures the reduction in neighbours' pest exposure caused by changing farm $i$, holding neighbours at the proposed crops.
+
+A farmer with a public gain contributes
+\begin{equation}
+\ell_i=\left\lfloor\frac{\max(\Delta_i,0)}{4}\right\rfloor.
+\end{equation}
+If total contributions exceed total compensation, contributions are scaled down proportionally. The public subsidy is $\sum_i(c_i-\ell_i)$ and cannot exceed a budget of 900 units. Previously accepted farmers retain at least their previously accepted net transfer; the contract raises compensation when necessary to enforce this floor.
+
+\section{Siyaj Framework}
+Fig.~\ref{fig:framework} summarizes the framework.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_framework.pdf}
+\caption{Overview of Siyaj. The solid return path starts another negotiation round. The dashed path leads to ratification when all farmers accept or when the final round is resolved.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Conditional Diffusion Planner}
+A plan is encoded as a one-hot array with $5\times4=20$ channels on the $3\times4$ farm grid and scaled to $\{-1,1\}$. The conditioning array contains public margins, water requirements, initial pest exposure, salinity, seasonal quotas, locked crops, and counterproposals.
+
+Training examples are produced by local search on synthetic training landscapes. For each example, random subsets of farms are marked as locked, and some unlocked farms receive counterproposal hints. The denoising network is a convolutional network with four residual blocks, global pooling, and 204,756 parameters. It predicts the clean crop at each cell from a noisy plan using cross-entropy over $100$ diffusion steps with a cosine schedule.
+
+Sampling uses 12 steps of stochastic DDIM. Locked cells are replaced during sampling by noisy versions of their committed crops and are restored exactly after decoding. The agency draws eight candidate plans. Each candidate undergoes greedy repair of water and food violations, followed by at most three improving local-search moves and a final repair. Neither repair nor refinement changes locked cells. The agency selects the feasible candidate within budget that maximizes $J(x)$, plus 18 units for each satisfied counterproposal, minus $0.15$ times the public subsidy.
+
+\subsection{Contract-Governed Negotiation}
+The agency deploys one contract per landscape and deposits the public budget. Negotiation proceeds for at most four rounds.
+\begin{enumerate}
+\item The agency submits a plan. The contract rejects it if it violates \eqref{eq:constraints} or changes a locked farm. Otherwise, the contract calculates \eqref{eq:comp} and the beneficiary contributions.
+\item Each farmer accepts or rejects. An accepting farmer deposits any required contribution into escrow. A rejecting farmer may name one preferred crop for one season.
+\item If all farmers accept, the contract ratifies the plan. Otherwise, accepting farmers are locked to their schedules, and each rejecting farmer's bonus increases by 20 units.
+\item The next generation preserves locked schedules and uses the accumulated counterproposals.
+\end{enumerate}
+A locked farmer may withdraw in a later round if changes on neighbouring farms make the revised plan unattractive.
+
+If the final round is not unanimous, dissenting farmers declare their fallback schedules. The contract combines these with accepted schedules. An accepting farmer is released if the mixed landscape increases that farmer's total pest exposure by more than eight units relative to the accepted proposal; releases are repeated until stable. The mixed plan is ratified if at least eight farmers remain and water, food, and budget constraints hold. Otherwise, the agency may submit one accommodation plan that fixes dissenting farms to their fallback schedules and replans participating farms. All remaining participants must accept this revised plan. If this also fails, the contract cancels the agreement and refunds deposits.
+
+After ratification, an inspector reports observed crops for each season. The contract pays one quarter of each participant's compensation for a compliant season and returns the instalment to the agency if the observed crop differs. Unused public funds return to the agency after the fourth season. Voting deadlines allow a round to close when some farmers do not respond.
+
+\subsection{Trust and Information Assumptions}
+The contract prevents the agency from altering committed schedules or changing the payment formula after deployment. It does not verify that field inspections are truthful, and it does not provide formal privacy: votes, counterproposals, and final fallback declarations are visible on the ledger. Farmers retain their full preference values locally. The mechanism also assumes sincere voting; a farmer who anticipates escalation could reject an acceptable offer to obtain a larger payment.
+
+\section{Experimental Setup}
+\subsection{Data and Splits}
+We downloaded daily NASA POWER climate data \cite{nasa} for Al Ain, Al Khatam, Liwa, Al Dhaid, Fujairah, and Ras Al Khaimah. Temperature and rainfall were aggregated into four periods of an agricultural year: October--December, January--February, March--April, and May--June. These periods are a simplified representation of successive cropping seasons. Agricultural years 2015--2019 were used for training, 2020 for validation, and 2021--2023 for testing.
+
+All farm layouts, salinity values, crop margins, water requirements, pest affinities, and farmer preferences are synthetic. Table~\ref{tab:crops} lists the base crop parameters. Water requirements increase with seasonal temperature and decrease slightly with rainfall. Seasonal quotas are generally 12--26\% below the water use of a public uncoordinated plan, subject to a lower bound that preserves feasibility.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic base parameters for the five crops.}
+\label{tab:crops}
+\begin{tabular}{lccc}
+\toprule
+Crop & Margin & Water & Food index\\
+\midrule
+Tomato & 100 & 10 & 10\\
+Eggplant & 88 & 8.5 & 9\\
+Cucumber & 92 & 9 & 8\\
+Cowpea & 68 & 6.5 & 9\\
+Pearl millet & 60 & 5 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We generated 1,200 training landscapes and 120 validation landscapes, with two conditioning contexts per landscape. Diffusion and variational autoencoder models were trained for 40 epochs. The main test set contains 30 new landscapes. Compensation parameters were adjusted during development on validation landscapes; the test landscapes were not used for this adjustment.
+
+\subsection{Baselines and Metrics}
+All coordinated baselines use the same negotiation contract rules. The baselines are: a season-by-season greedy planner; multi-start local search with eight starts; simulated annealing with two runs; a genetic algorithm with population 24 and 60 generations; and a conditional variational autoencoder (CVAE) trained on the same examples. The CVAE draws eight samples and receives the same repair and refinement as diffusion. Independent farming is the uncoordinated reference.
+
+We report the realized outcome after negotiation. If negotiation is cancelled, the landscape reverts to independent farming. Water reduction is measured relative to each landscape's independent plan. To evaluate pest suppression separately from the planning index, we simulate stochastic outbreaks over 40 trials per landscape, with transmission across adjacent farms and carryover between seasons. Runtime is the wall-clock time of the complete negotiation. Paired comparisons use two-sided Wilcoxon signed-rank tests with Holm correction, and bootstrap confidence intervals for mean differences.
+
+\subsection{Implementation}
+Experiments ran on a shared CPU machine with limited threads. The Solidity contract was compiled with solc 0.8.24 and executed using py-evm through Web3.py. Code, data, trained models, and results are available in the accompanying repository \cite{repo}.
+\section{Results}
+\subsection{Comparison with Planning Baselines}
+Table~\ref{tab:main} reports realized outcomes. Diffusion achieved the highest agreement rate, 26 of 30 landscapes (86.7\%), and the highest mean planning objective, 3,055. Local search reached agreement in 25 landscapes, with a mean objective of 3,016. The paired objective difference between diffusion and local search was 38.4 (95\% bootstrap interval $-93.7$ to $186.9$; Holm-adjusted $p=1.000$). Thus, the main experiment does not establish that diffusion is superior to a strong local-search planner. Diffusion did improve the objective relative to greedy planning and the genetic algorithm after correction for multiple comparisons.
+
+\begin{table*}[t]
+\centering
+\caption{Realized outcomes on 30 held-out synthetic landscapes. Cancelled negotiations revert to independent farming. Water reduction is the mean of landscape-level reductions relative to independent farming.}
+\label{tab:main}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & Agreement (\%) & Objective & Water red. (\%) & Pest index & Infection (\%) & Food index & Subsidy & Time (s)\\
+\midrule
+% BEGIN table_main
+Independent farmers & -- & 1976 & 0.0 & 15.42 & 22.8 & 423.8 & 0.0 & -- \\
+Greedy & 66.7 & 2643 & 7.5 & 10.76 & 16.7 & 418.4 & 366.9 & 0.03 \\
+Local search & 83.3 & 3016 & 9.7 & 6.68 & 12.5 & 416.5 & 327.3 & 0.77 \\
+Simulated annealing & 80.0 & 2985 & 9.5 & 7.07 & 12.9 & 417.4 & 323.4 & 0.42 \\
+Genetic algorithm & 80.0 & 2864 & 8.8 & 8.93 & 14.9 & 417.5 & 380.8 & 0.25 \\
+Conditional VAE & 76.7 & 2901 & 8.9 & 7.56 & 13.8 & 417.8 & 331.9 & 0.19 \\
+Diffusion & 86.7 & 3055 & 10.0 & 6.50 & 12.3 & 416.4 & 356.4 & 0.23 \\
+% END table_main
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Fig.~\ref{fig:comparison} compares agreement, irrigation, and simulated infection. Diffusion reduced irrigation by 10.0\% relative to independent farming. Its mean pest index fell from 15.42 to 6.50, and simulated infection fell from 22.8\% to 12.3\%. The food index decreased slightly, from 423.8 to 416.4 (1.7\%), while every ratified agreement satisfied the seasonal food minimum. Independent farming violated the new constraints in all 30 test landscapes.
+
+The mean public subsidy under diffusion was 356.4 units per landscape, higher than the 327.3 units under local search. Beneficiary contributions averaged only 29.0 units, so most compensation came from the public budget. No farmer was worse off than under independent farming in the realized diffusion outcomes. This follows directly from voluntary acceptance when all farmers agree; a nonparticipant in a partial agreement can still be affected by neighbours, which occurred in one greedy-planning case.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_comparison.pdf}
+\caption{Realized agreement, irrigation reduction, and simulated pest infection. Independent farming has no agreement rate.}
+\label{fig:comparison}
+\end{figure*}
+
+Fig.~\ref{fig:landscape} shows the first test landscape, located using climate data for Liwa in agricultural year 2021. The negotiated plan replaces several tomato and cucumber plantings with pearl millet and separates crops that share pests. The example also illustrates that coordination changes the crop sequence on individual farms across seasons.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_landscape.pdf}
+\caption{Independent and negotiated planting plans for test landscape 0 (Liwa climate, agricultural year 2021). Numbers identify farms. Farm layouts and crop assignments are synthetic.}
+\label{fig:landscape}
+\end{figure*}
+
+\subsection{Ablations}
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation}(a) present the ablations. Removing compensation escalation, or removing compensation entirely, reduced agreement to zero. A single round also produced no agreements. These results show that the initial offers, which are based on public information, were generally insufficient to secure unanimous consent.
+
+Removing commitment locking and the associated payment floors reduced agreement from 86.7\% to 50.0\%. Removing counterproposals reduced it to 63.3\%. The lower public subsidies in these unsuccessful variants are misleading because cancelled negotiations pay nothing. Using diffusion samples with repair but without local refinement gave 80.0\% agreement. Submitting raw diffusion samples gave only 20.0\% agreement, because most raw samples slightly violated at least one seasonal constraint. Across the full method's sampling rounds, 15.5\% of raw diffusion samples were feasible before repair.
+
+When the public budget funded all compensation and beneficiaries contributed nothing, agreement was 80.0\% and mean subsidy rose to 381.0 units. Requiring unanimity produced exactly the same results as the full method: all 26 successful diffusion negotiations were unanimous. Partial agreements occurred only for some baseline methods.
+
+\begin{table}[t]
+\centering
+\caption{Ablations of the diffusion framework on the same 30 landscapes.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Variant & Agr. (\%) & Obj. & Water (\%) & Inf. (\%) & Subsidy & Welfare\\
+\midrule
+% BEGIN table_ablation
+Full method & 86.7 & 3055 & 10.0 & 12.3 & 356.4 & 190.9 \\
+Repair only & 80.0 & 2934 & 9.4 & 13.0 & 347.4 & 171.3 \\
+Raw diffusion & 20.0 & 2167 & 1.8 & 20.8 & 75.4 & 40.9 \\
+No locking/floors & 50.0 & 2627 & 6.1 & 15.9 & 223.5 & 135.9 \\
+No counterproposals & 63.3 & 2799 & 7.5 & 15.1 & 267.6 & 115.7 \\
+No escalation & 0.0 & 1976 & 0.0 & 22.8 & 0.0 & 0.0 \\
+No compensation & 0.0 & 1976 & 0.0 & 22.8 & 0.0 & 0.0 \\
+Public funding only & 80.0 & 2961 & 9.0 & 13.7 & 381.0 & 232.0 \\
+Unanimity only & 86.7 & 3055 & 10.0 & 12.3 & 356.4 & 190.9 \\
+Single round & 0.0 & 1976 & 0.0 & 22.8 & 0.0 & 0.0 \\
+No fairness term & 83.3 & 3023 & 9.6 & 13.0 & 337.9 & 180.8 \\
+% END table_ablation
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Sensitivity and Training Seeds}
+Fig.~\ref{fig:ablation}(b) shows four additional settings with 12 landscapes each. Diffusion reached agreement in 91.7\% of landscapes under moderate water cuts and 75.0\% under severe cuts. The CVAE performed better in both settings, reaching 100\% and 83.3\%, respectively, while using larger public subsidies. With weak private preferences, all four compared methods reached agreement in every landscape. With strong private preferences, diffusion reached agreement in only 8.3\% of landscapes and local search in 33.3\%.
+
+Training randomness also affected performance. On the first 12 main test landscapes, diffusion models trained with seeds 0, 1, and 2 reached agreement rates of 91.7\%, 66.7\%, and 83.3\%. The corresponding CVAE rates were 75.0\%, 75.0\%, and 83.3\%. The advantage observed for the primary diffusion model should therefore be interpreted cautiously.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_ablation_sensitivity.pdf}
+\caption{Ablation and sensitivity results. The no-locking ablation also removes the payment floor for previously accepting farmers.}
+\label{fig:ablation}
+\end{figure*}
+
+\subsection{Smart-Contract Execution}
+We replayed the diffusion negotiations for the first ten test landscapes on a local EVM: nine ended unanimously and one was cancelled. Every on-chain compensation and contribution matched the Python simulation, and all contract balances were withdrawn after settlement or cancellation. Table~\ref{tab:gas} reports gas consumption. A complete negotiation consumed 15.50 million gas on average, including approximately 5.36 million gas for deployment. Proposing a plan consumed about 1.17 million gas because the contract recomputes pest exposure, returns, and transfers on chain. These costs suggest that a permissioned network or a layer-2 deployment would be more practical than a mainnet deployment; no transaction fees were measured on a public network. Twelve contract tests covering access control, invalid plans, voting, commitments, settlement, cancellation, and timeouts passed.
+
+\begin{table}[t]
+\centering
+\caption{Mean gas consumption over ten local-EVM negotiations.}
+\label{tab:gas}
+\begin{tabular}{lrr}
+\toprule
+Operation & Calls & Mean gas\\
+\midrule
+Deploy & 10 & 5,359,787\\
+Propose plan & 38 & 1,168,555\\
+Accept vote & 354 & 67,486\\
+Reject vote & 113 & 56,833\\
+Close round & 39 & 282,375\\
+Settle season & 36 & 216,762\\
+Withdraw & 126 & 44,727\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+For a public agricultural agency, the main value of Siyaj lies in making voluntary coordination conditional on explicit and enforceable commitments. The agency can propose a landscape plan without collecting farmers' complete preferences, and farmers can rely on the contract to preserve accepted schedules and calculate payments. This arrangement is relevant to UAE programs that seek to reduce agricultural water use while maintaining local food production. It could complement investments in recycled water and irrigation efficiency \cite{adafsa}, because it addresses which crops neighbouring farms plant and how the resulting costs are distributed.
+
+The experiments also qualify the role of generative planning. Diffusion produced the best average outcome in the primary test, but local search was close, and the ranking changed under some sensitivity settings and training seeds. The diffusion model was trained to imitate local-search solutions, which limits its ability to surpass that teacher. Its practical benefit is the ability to sample several completions of a partially committed landscape. A public agency could use the same contract with a different planner if field data show that another method performs better.
+
+The failure of partial agreements is an important policy finding. When dissenting farmers continue with their independent crops, their water use often makes the combined landscape infeasible. Replanning the participating farms rarely restored feasibility. An agency could address this by reserving water capacity in advance, negotiating participation before planting, or defining regulated water allocations for nonparticipants. Each option changes the voluntary character of the program and would require a separate policy decision.
+
+\section{Limitations}
+Only the climate inputs are observational. Crop economics, water use, salinity, pest transmission, and farmer preferences were specified for a synthetic benchmark and were not calibrated to UAE farms. The model considers annual crops on a small regular grid and omits perennial date palms, which are central to UAE agriculture. The four modelled seasons also simplify actual planting calendars.
+
+The farmers in the simulation vote sincerely and do not collude. Because rejected offers trigger higher compensation, strategic rejection is possible. The study does not establish incentive compatibility or formal privacy. Final fallback declarations reveal additional information, and the contract assumes that these declarations are accurate.
+
+The blockchain evaluation used a local EVM rather than a distributed network and relied on a trusted inspector for seasonal settlement. Gas consumption is substantial. Finally, the test set is small, and the primary diffusion result varied across training seeds. A field pilot would require calibrated agronomic data, consultation with farmers, legal review of automated payments, and an independent security audit of the contract.
+
+\section{Conclusion}
+Siyaj combines conditional diffusion with smart-contract negotiation to coordinate multi-season planting among neighbouring desert farms. The generator proposes plans that reduce irrigation and interrupt pest transmission, while the contract enforces commitments, calculates compensation, and settles payments according to farmers' decisions. In synthetic UAE-based landscapes, the framework reached agreement more often than the evaluated baselines in the primary experiment, although its advantage over local search was not statistically significant. The ablation results identify adaptive compensation and preserved commitments as central components of successful negotiation.
+
+\section*{Data and Code Availability}
+The climate data, synthetic training examples, source code, trained models, and experimental results are available at \url{https://github.com/papersC/siyaj-uae-negotiated-crop-planning}.
+
+\section*{Declaration on the Use of Generative AI}
+Generative AI tools assisted in preparing the code and manuscript. The author is responsible for reviewing the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

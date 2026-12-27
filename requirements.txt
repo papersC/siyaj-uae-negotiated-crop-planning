@@ -1,0 +1,9 @@
+torch==2.16.0
+web3==8.0.0
+eth-tester==0.14.0b1
+py-evm==0.12.1b1
+numpy==2.5.5
+pandas==3.0.6
+scipy==1.18.1
+matplotlib==3.11.2
+requests==2.34.2

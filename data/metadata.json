@@ -1,0 +1,38 @@
+{
+  "source": "NASA POWER daily point API, AG community",
+  "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+  "areas": [
+    [
+      "Al Ain",
+      24.2,
+      55.7
+    ],
+    [
+      "Al Khatam",
+      24.15,
+      55.1
+    ],
+    [
+      "Liwa",
+      23.13,
+      53.75
+    ],
+    [
+      "Al Dhaid",
+      25.28,
+      55.88
+    ],
+    [
+      "Fujairah",
+      25.12,
+      56.3
+    ],
+    [
+      "Ras Al Khaimah",
+      25.75,
+      55.95
+    ]
+  ],
+  "retrieved": "2026-12-27",
+  "sha256": "6492464136dcd71a95951eff7cd6e4c08df3e954bec7ef12f762cae46ebe25a4"
+}

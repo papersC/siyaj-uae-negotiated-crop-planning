@@ -1,0 +1,2988 @@
+[
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15650613,
+    "deployment_gas": 5365755,
+    "transactions": 74,
+    "seconds": 7.983109222004714,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365755
+      },
+      {
+        "operation": "propose",
+        "gas": 1362582
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 592364
+      },
+      {
+        "operation": "propose",
+        "gas": 1185667
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 177866
+      },
+      {
+        "operation": "propose",
+        "gas": 1071710
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 153283
+      },
+      {
+        "operation": "propose",
+        "gas": 990540
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 307224
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170388
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170436
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 0
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15855127,
+    "deployment_gas": 5345759,
+    "transactions": 74,
+    "seconds": 3.2494528090028325,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5345759
+      },
+      {
+        "operation": "propose",
+        "gas": 1442198
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "closeRound",
+        "gas": 594547
+      },
+      {
+        "operation": "propose",
+        "gas": 1182765
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 89669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 194966
+      },
+      {
+        "operation": "propose",
+        "gas": 1084070
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 153283
+      },
+      {
+        "operation": "propose",
+        "gas": 1019479
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 273024
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170388
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170400
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226594
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 1
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15998498,
+    "deployment_gas": 5345819,
+    "transactions": 74,
+    "seconds": 3.2208208000010927,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5345819
+      },
+      {
+        "operation": "propose",
+        "gas": 1442736
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 548198
+      },
+      {
+        "operation": "propose",
+        "gas": 1205182
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 89669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 207732
+      },
+      {
+        "operation": "propose",
+        "gas": 1112389
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 166666
+      },
+      {
+        "operation": "propose",
+        "gas": 1026628
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 200183
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 255900
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 2
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15540512,
+    "deployment_gas": 5345879,
+    "transactions": 74,
+    "seconds": 3.022838181001134,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5345879
+      },
+      {
+        "operation": "propose",
+        "gas": 1384002
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "closeRound",
+        "gas": 570281
+      },
+      {
+        "operation": "propose",
+        "gas": 1177184
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "closeRound",
+        "gas": 172266
+      },
+      {
+        "operation": "propose",
+        "gas": 1023792
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "closeRound",
+        "gas": 153283
+      },
+      {
+        "operation": "propose",
+        "gas": 1010501
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 307212
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170400
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170424
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 3
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15663458,
+    "deployment_gas": 5365791,
+    "transactions": 74,
+    "seconds": 3.122060549001617,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365791
+      },
+      {
+        "operation": "propose",
+        "gas": 1364683
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 89669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 638713
+      },
+      {
+        "operation": "propose",
+        "gas": 1214308
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 200566
+      },
+      {
+        "operation": "propose",
+        "gas": 1054994
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 153283
+      },
+      {
+        "operation": "propose",
+        "gas": 985024
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 324324
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170436
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 4
+  },
+  {
+    "status": "cancelled",
+    "final_state": "Cancelled",
+    "total_gas": 17724007,
+    "deployment_gas": 5365767,
+    "transactions": 81,
+    "seconds": 3.6929839130025357,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365767
+      },
+      {
+        "operation": "propose",
+        "gas": 1384109
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49083
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 550381
+      },
+      {
+        "operation": "propose",
+        "gas": 1194117
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 219849
+      },
+      {
+        "operation": "propose",
+        "gas": 1058442
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "closeRound",
+        "gas": 180966
+      },
+      {
+        "operation": "propose",
+        "gas": 1013284
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "closeRound",
+        "gas": 163152
+      },
+      {
+        "operation": "declareFallback",
+        "gas": 83078
+      },
+      {
+        "operation": "finalizePartial",
+        "gas": 1205181
+      },
+      {
+        "operation": "proposeAccommodation",
+        "gas": 973558
+      },
+      {
+        "operation": "voteReject",
+        "gas": 64793
+      },
+      {
+        "operation": "voteReject",
+        "gas": 47693
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 91919
+      },
+      {
+        "operation": "voteReject",
+        "gas": 47693
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 74819
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 74819
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 74819
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 74819
+      },
+      {
+        "operation": "voteReject",
+        "gas": 47693
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 54919
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 74819
+      },
+      {
+        "operation": "closeRound",
+        "gas": 144753
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 5
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15674056,
+    "deployment_gas": 5365719,
+    "transactions": 74,
+    "seconds": 3.034957834999659,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365719
+      },
+      {
+        "operation": "propose",
+        "gas": 1363986
+      },
+      {
+        "operation": "voteReject",
+        "gas": 66195
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 658613
+      },
+      {
+        "operation": "propose",
+        "gas": 1212564
+      },
+      {
+        "operation": "voteReject",
+        "gas": 66195
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 188449
+      },
+      {
+        "operation": "propose",
+        "gas": 1073942
+      },
+      {
+        "operation": "voteReject",
+        "gas": 66195
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 158883
+      },
+      {
+        "operation": "propose",
+        "gas": 983702
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 324324
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170400
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 6
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 13658733,
+    "deployment_gas": 5365719,
+    "transactions": 60,
+    "seconds": 2.646047346002888,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365719
+      },
+      {
+        "operation": "propose",
+        "gas": 1349242
+      },
+      {
+        "operation": "voteReject",
+        "gas": 86107
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 69769
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 548198
+      },
+      {
+        "operation": "propose",
+        "gas": 1179786
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197149
+      },
+      {
+        "operation": "propose",
+        "gas": 1057725
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "closeRound",
+        "gas": 208583
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 324324
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170424
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170424
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 7
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 13990595,
+    "deployment_gas": 5365839,
+    "transactions": 60,
+    "seconds": 2.6554699819971574,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365839
+      },
+      {
+        "operation": "propose",
+        "gas": 1465343
+      },
+      {
+        "operation": "voteReject",
+        "gas": 66183
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 89669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51895
+      },
+      {
+        "operation": "voteReject",
+        "gas": 49095
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 526115
+      },
+      {
+        "operation": "propose",
+        "gas": 1209403
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 186566
+      },
+      {
+        "operation": "propose",
+        "gas": 1107423
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 106769
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 202983
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 238812
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170376
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 8
+  },
+  {
+    "status": "unanimous",
+    "final_state": "Closed",
+    "total_gas": 15271560,
+    "deployment_gas": 5365827,
+    "transactions": 74,
+    "seconds": 3.025129924004432,
+    "gas": [
+      {
+        "operation": "deploy",
+        "gas": 5365827
+      },
+      {
+        "operation": "propose",
+        "gas": 1321297
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteReject",
+        "gas": 68995
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteReject",
+        "gas": 51907
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 504032
+      },
+      {
+        "operation": "propose",
+        "gas": 1104330
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 167283
+      },
+      {
+        "operation": "propose",
+        "gas": 1010078
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteReject",
+        "gas": 69007
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 144883
+      },
+      {
+        "operation": "propose",
+        "gas": 975878
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 86869
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 72569
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "voteAccept",
+        "gas": 52669
+      },
+      {
+        "operation": "closeRound",
+        "gas": 197383
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 341436
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170412
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 170436
+      },
+      {
+        "operation": "settleSeason",
+        "gas": 226606
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      },
+      {
+        "operation": "withdraw",
+        "gas": 44727
+      }
+    ],
+    "instance": 9
+  }
+]
